@@ -9,7 +9,7 @@ case "$mode" in
     [[ "${2:-}" =~ ^[0-9]{8}T[0-9]{6}Z-[a-f0-9]{7}$ ]] || { echo 'Supply the prepared release ID.' >&2; exit 1; } ;;
   *) echo 'Usage: deploy-vps-01.sh [--prepare | --activate RELEASE | --activate-migrated RELEASE]' >&2; exit 1 ;;
 esac
-target=root@100.107.251.43
+target=root@craftworld.wg.porterwestling.com
 known_hosts="$repo_dir/deploy/vps-01-known_hosts"
 ssh_options=(
   -o BatchMode=yes
