@@ -94,13 +94,16 @@ export async function resetFixture(e: Env) {
 }
 
 export async function signingKey() {
-  const { publicKey, privateKey } = await generateKeyPair("EdDSA");
+  const { publicKey, privateKey } = await generateKeyPair("RS256", {
+    modulusLength: 2048,
+    extractable: true,
+  });
   const keys: JWTVerifyGetKey = async () => publicKey;
   return { publicKey, privateKey, keys, jwk: await exportJWK(publicKey) };
 }
 export type Signer = Awaited<ReturnType<typeof signingKey>>;
 
-/** Signs a token the way Custodes does (EdDSA); claims override defaults. */
+/** Signs a token the way Custodes does (RS256); claims override defaults. */
 export async function sign(
   signer: Pick<Signer, "privateKey">,
   claims: Record<string, unknown>,
@@ -114,7 +117,7 @@ export async function sign(
 ) {
   const jwt = new SignJWT(claims)
     .setProtectedHeader({
-      alg: options.alg ?? "EdDSA",
+      alg: options.alg ?? "RS256",
       ...(options.typ ? { typ: options.typ } : {}),
     })
     .setIssuer(options.issuer ?? ISSUER)

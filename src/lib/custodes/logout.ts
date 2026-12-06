@@ -25,7 +25,7 @@ export async function handleBackchannelLogout(
     ({ payload } = await jwtVerify(logoutToken, keys, {
       issuer: config.issuer,
       audience: config.clientId,
-      algorithms: ["EdDSA"],
+      algorithms: ["RS256"],
       typ: "logout+jwt",
       requiredClaims: ["iat", "exp", "jti", "events"],
       maxTokenAge: "5m",

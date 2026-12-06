@@ -133,7 +133,7 @@ export class CustodesOidc {
       ({ payload } = await jwtVerify(tokens.id_token, endpoints.keys, {
         issuer: this.config.issuer,
         audience: this.config.clientId,
-        algorithms: ["EdDSA"],
+        algorithms: ["RS256"],
         requiredClaims: ["sub", "exp", "iat", "nonce"],
       }));
     } catch (error) {
